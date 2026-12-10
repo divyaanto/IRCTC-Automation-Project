@@ -11,15 +11,10 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.Assert;
-
-
-
-
 public class BookingPage {
 	WebDriver driver;
 	 Actions act;
    
-	
 	 // One train result card
 	    @FindBy(css = "div.bull-back.border-all app-train-avl-enq")
 	    public List<WebElement> trainContainers;
@@ -50,7 +45,7 @@ public class BookingPage {
 
 	    // Fare elements containing the rupee symbol
 	    @FindBy(xpath =
-	        "//*[contains(@class, 'fare') or self::strong or self::span]" +
+	       "//*[contains(@class, 'fare') or self::strong or self::span]" +
 	        "[contains(., '₹')]")
 	    public List<WebElement> fareElements;
 

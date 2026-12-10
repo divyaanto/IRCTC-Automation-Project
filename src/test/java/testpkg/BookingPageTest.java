@@ -15,10 +15,9 @@ public class BookingPageTest extends BaseClass {
 	    public void testLogin() throws InterruptedException, IOException {
 	       LoginPage rw = new LoginPage(driver);
 	        rw.LanguageAlert();
-	        
-	        TrainSearch rw1 = new TrainSearch(driver);    
+;
+	        TrainSearch rw1 = new TrainSearch(driver);  
 	        rw1.selectFromStation("KTYM");
-	        Thread.sleep(2000);
 	        rw1.selectToStation("kollam");
 	        rw1.selectDate();
 	        rw1.selectClass();

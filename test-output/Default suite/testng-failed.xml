@@ -3,20 +3,15 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="testpkg.TrainSearchTest">
+      <class name="reportpkg.IRCTCTestExtentReport">
         <methods>
-          <include name="verifySelectToStation"/>
-          <include name="verifySelectClass"/>
-          <include name="verifySelectDate"/>
-          <include name="verifySelectConcession"/>
-          <include name="verifySearchButton"/>
-          <include name="verifySelectFlexibleDate"/>
-          <include name="setUp"/>
-          <include name="verifyInvalidDataSearch"/>
-          <include name="verifySelectFromStation"/>
-          <include name="verifySelectQuota"/>
+          <include name="befmtd"/>
+          <include name="verifyUsernameField"/>
+          <include name="tearDown"/>
+          <include name="browserClose"/>
+          <include name="extentReport"/>
         </methods>
-      </class> <!-- testpkg.TrainSearchTest -->
+      </class> <!-- reportpkg.IRCTCTestExtentReport -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

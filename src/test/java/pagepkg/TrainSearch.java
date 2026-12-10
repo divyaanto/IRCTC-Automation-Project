@@ -13,40 +13,43 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.io.FileHandler;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 
 
 public class TrainSearch {
 	WebDriver driver;
 	 Actions act;
-    
+    WebDriverWait wait;
 	 @FindBy(id="origin")
 	 WebElement fromInput;
-	 	  @FindBy(id="destination") 
-	 	    WebElement toInput;
-	 	 @FindBy(id="jDate")//input") 
-	 	    WebElement dateInput;
-	 	 @FindBy(xpath="//*[@id=\"journeyClass\"]/div") 
-	 	    WebElement classInput;
-	 	 @FindBy(xpath="//*[@id=\"journeyQuota\"]/div/div[3]/span") 
-	 	    WebElement quotaInput;
-	 	 @FindBy(xpath="//*[@id=\"ticketConcessionType\"]/div") 
-	 	    WebElement concessionType;
-	 	 @FindBy(xpath="//*[@id=\"divMain\"]/div/app-main-page/div/div/div[3]/div[1]/div/app-jp-input/div/form/div[5]/div/span/label") 
-	 	    WebElement flexibleDate;
-	 	 @FindBy(xpath="//*[@id=\"divMain\"]/div/app-main-page/div/div/div[3]/div[1]/div/app-jp-input/div/form/div[6]/div/button") 
-	 	    WebElement searchBtn;
-	 	    	    
+	 @FindBy(id="destination") 
+	 WebElement toInput;
+	 @FindBy(id="jDate")//input") 
+	  WebElement dateInput;
+	 @FindBy(xpath="//*[@id=\"journeyClass\"]/div") 
+	  WebElement classInput;
+	 @FindBy(xpath="//*[@id=\"journeyQuota\"]/div/div[3]/span") 
+	  WebElement quotaInput;
+	 @FindBy(xpath="//*[@id=\"ticketConcessionType\"]/div") 
+	  WebElement concessionType;
+	 @FindBy(xpath="//*[@id=\"divMain\"]/div/app-main-page/div/div/div[3]/div[1]/div/app-jp-input/div/form/div[5]/div/span/label") 
+	  WebElement flexibleDate;
+	 @FindBy(xpath="//*[@id=\"divMain\"]/div/app-main-page/div/div/div[3]/div[1]/div/app-jp-input/div/form/div[6]/div/button") 
+	  WebElement searchBtn;
+	 @FindBy(xpath = "//a[@aria-label='Menu Train']")
+	 WebElement trainsMenu;
+
+	 	@FindBy(xpath = "//a[@aria-label='Sub Menu of Train, Book ticket']")
+	 	WebElement bookTicketOption;	    
 	 	    public TrainSearch(WebDriver driver) {
 	 	        this.driver = driver;
 	 	        this.act=new Actions(driver);
 	 	        PageFactory.initElements(driver, this);
 	 	    }
 		 
-	 	  
-	 	   
-	 	    public void selectFromStation(String stationName) throws InterruptedException {
+	 	   public void selectFromStation(String stationName) throws InterruptedException {
 	 	    	
 	 	    	fromInput.sendKeys(stationName);
 	 	    	Thread.sleep(2000);
@@ -84,11 +87,16 @@ public class TrainSearch {
 	 		   act.moveToElement(conOption).click().perform();
 	 		   driver.findElement(By.xpath("//*[@id=\"divMain\"]/div/app-main-page/div/div/div[3]/div[1]/div/app-jp-input/p-confirmdialog/div/div/div[3]/button[1]/span[2]")).click();
 	 	   }
-	 	public void selctFlexibleDate() {
-	         flexibleDate.click();;}
-	 	 public void searchButton() {
-		         searchBtn.click();}
-	 	 public String ValidationMsgForEmptySearch() throws InterruptedException {
+	 	public void selctFlexibleDate()
+	 	{
+	         flexibleDate.click();
+	         }
+	 	 public void searchButton() 
+	 	 {
+		         searchBtn.click();
+		         }
+	 	 public String ValidationMsgForEmptySearch() throws InterruptedException 
+	 	 {
 	 		  driver.navigate().back();
 		 	    Thread.sleep(2000);
                fromInput.clear(); 
@@ -97,13 +105,9 @@ public class TrainSearch {
                WebElement validatmsg=driver.findElement(By.xpath(""));
                return validatmsg.getText();
 	 	 }
-	 	 public void verifyEmptyTrainSearch() {
-	 		
-	 	 }
+	 	
 	 	
 	 	 public void invalidDataSearch() throws InterruptedException, IOException {
-	 	  
-
 	 	    fromInput.clear();
 	 	    fromInput.sendKeys("INVALID123");
 	 	    Thread.sleep(1000);
@@ -114,15 +118,12 @@ public class TrainSearch {
 
 	 	    searchBtn.click();
 	 	    Thread.sleep(2000);
-	 	   File s1 = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+	 	    File s1 = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
 	 		FileHandler.copy(s1, new File("./screenshot/Invaliddata.png"));
-	 		
-	 		
 	 		System.out.println("BUG: From and To station accept invalid values with UI validation error");
-	 	     String actualUrl = driver.getCurrentUrl();
+	 	    String actualUrl = driver.getCurrentUrl();
             Assert.assertEquals( actualUrl,"https://www.irctc.co.in/nget/train-search","Bug: Invalid station data was accepted!,UI Validation Bug");
-
-	 	    System.out.println("Invalid data properly rejected");
+            System.out.println("Invalid data properly rejected");
 	 	    
 	 	    }
 	 	public void screenshotVerify() throws IOException {
@@ -133,5 +134,4 @@ public class TrainSearch {
 	 	        "Screenshot was not saved: " + screenshot.getAbsolutePath()
 	 	    );
 	 	}
-	 	
-}
+	 	}

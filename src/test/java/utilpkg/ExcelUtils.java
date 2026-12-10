@@ -14,11 +14,11 @@ public class ExcelUtils {
 	        XSSFWorkbook wb = new XSSFWorkbook(fis);
 	        XSSFSheet sheet = wb.getSheet(sheetName);
 
-	        int rows = sheet.getLastRowNum(); // excluding header
-	        int cols = sheet.getRow(0).getLastCellNum();//header row coloumn number
+	        int rows = sheet.getLastRowNum(); 
+	        int cols = sheet.getRow(0).getLastCellNum();
 
-	        Object[][] data = new Object[rows][cols]; // create a 2D object array
-	        DataFormatter formatter = new DataFormatter();//convert values into string 
+	        Object[][] data = new Object[rows][cols]; 
+	        DataFormatter formatter = new DataFormatter();
 
 	        for (int i = 1; i <= rows; i++) {
 	            for (int j = 0; j < cols; j++) {
@@ -26,8 +26,8 @@ public class ExcelUtils {
 	            }
 	        }
 
-	        wb.close();//workbook
-	        fis.close();//fileinputstream
+	        wb.close();
+	        fis.close();
 
 	        return data;}
 }
